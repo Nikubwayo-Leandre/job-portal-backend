@@ -23,8 +23,8 @@ SECRET_KEY = os.environ.get(
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-# ALLOWED_HOSTS: allow localhost and Railway domain
-ALLOWED_HOSTS = ['*', 'localhost', '127.0.0.1', '.railway.app']
+# ALLOWED_HOSTS: allow localhost, Railway, and Vercel domains
+ALLOWED_HOSTS = ['*', 'localhost', '127.0.0.1', '.railway.app', '.vercel.app']
 
 # Application definition
 INSTALLED_APPS = [
@@ -115,8 +115,7 @@ DEFAULT_FROM_EMAIL = os.environ.get('EMAIL_HOST_USER')
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-    # Add your Vercel URL after frontend deployment:
-    # "https://your-frontend-url.vercel.app",
+    "https://job-portal-frontend-one-brown.vercel.app",
 ]
 
 CORS_ALLOW_HEADERS = list(default_headers) + [
@@ -135,8 +134,8 @@ CORS_ALLOW_METHODS = [
 # Trust Railway's proxy headers (important for HTTPS behind proxy)
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
-# CSRF Trusted Origins (for admin and forms on Railway domain)
+# CSRF Trusted Origins (for admin and forms on Railway/Vercel domains)
 CSRF_TRUSTED_ORIGINS = [
     'https://*.railway.app',
-    'https://*.vercel.app',
+    'https://job-portal-frontend-one-brown.vercel.app',
 ]
